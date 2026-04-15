@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To be in the past - يَكُون فِي المَاضِي</title>
+    <style>
+        :root {
+            --primary-color: #0b5377;
+            --secondary-color: #f1f8fc;
+            --accent-color: #d32f2f;
+            --text-color: #333;
+            --correct-color: #2e7d32;
+            --wrong-color: #d32f2f;
+        }
+
+        body {
+            font-family: 'Simplified Arabic', 'Segoe UI', Tahoma, sans-serif;
+            background-color: #e0f7fa;
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            background-color: white;
+            max-width: 850px;
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            overflow: hidden;
+            padding: 30px;
+            box-sizing: border-box;
+        }
+
+        /* تنسيق العناوين */
+        .main-title {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin: -30px -30px 20px -30px;
+            border-bottom: 5px dotted #0d2847;
+            border-top: 5px dotted #0d2847;
+        }
+
+        .main-title h1 { margin: 0; font-size: 2.5rem; }
+        .main-title .en-title { font-size: 1.5rem; color: #b3e5fc; font-weight: normal; margin-top: 5px; font-family: Arial, sans-serif; }
+
+        /* تنسيق التبويبات (Tabs) */
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 3px solid var(--primary-color);
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background-color: #e2ecf3;
+            color: var(--primary-color);
+            border: none;
+            padding: 12px 25px;
+            font-size: 1.4rem;
+            font-weight: bold;
+            font-family: inherit;
+            cursor: pointer;
+            border-radius: 10px 10px 0 0;
+            transition: all 0.3s;
+            min-width: 200px;
+        }
+
+        .tab-btn:hover { background-color: #d1dfeb; }
+        .tab-btn.active { background-color: var(--primary-color); color: white; }
+
+        /* تبديل نصوص التبويبات عند التمرير */
+        .tab-btn .ar-tab { display: inline-block; }
+        .tab-btn .en-tab { display: none; font-family: Arial, sans-serif; font-size: 1.3rem; }
+        .tab-btn:hover .ar-tab { display: none; }
+        .tab-btn:hover .en-tab { display: inline-block; }
+
+        .tab-content { display: none; animation: fadeIn 0.5s ease; }
+        .tab-content.active { display: block; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        h2 {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 10px;
+            margin-top: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        h2 .en-subtitle { font-size: 1.2rem; color: #666; font-family: Arial, sans-serif; font-weight: normal; margin-top: 5px; }
+
+        /* تنسيق جدول الشرح */
+        .grammar-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 1.5rem;
+            text-align: center;
+        }
+
+        .grammar-table th, .grammar-table td { border: 2px solid white; padding: 15px; }
+        .grammar-table td { background-color: #e2ecf3; font-weight: bold; }
+        .grammar-table td:first-child { background-color: #d1dfeb; }
+        
+        .en-text { display: block; font-size: 1.1rem; color: #555; font-weight: normal; font-family: Arial, sans-serif; margin-top: 5px; }
+
+        .rule-box {
+            background-color: #fff9c4;
+            border-right: 5px solid #fbc02d;
+            border-left: 5px solid #fbc02d;
+            padding: 20px;
+            font-size: 1.2rem;
+            margin: 20px 0;
+            border-radius: 5px;
+            text-align: center;
+        }
+        
+        .rule-box .en-rule {
+            direction: ltr; font-family: Arial, sans-serif; font-size: 1.3rem;
+            color: var(--primary-color); font-weight: bold; margin-bottom: 15px;
+        }
+
+        /* تنسيق الأمثلة */
+        .example-box {
+            background-color: var(--secondary-color);
+            padding: 20px;
+            border-radius: 10px;
+            font-size: 1.4rem;
+            line-height: 1.8;
+        }
+
+        .highlight-past { color: var(--primary-color); font-weight: bold; text-decoration: underline; }
+        .highlight-prog { color: var(--accent-color); font-weight: bold; text-decoration: underline; }
+
+        /* تنسيق النشاط */
+        .quiz-container {
+            background-color: #f9fbe7;
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px dashed #afb42b;
+        }
+
+        .quiz-header { margin-bottom: 20px; font-size: 1.4rem; font-weight: bold; color: var(--primary-color); }
+        .quiz-header-en { font-size: 0.9rem; color: #666; font-family: Arial, sans-serif; font-weight: normal; margin-top: 5px; }
+
+        .question-container { margin-bottom: 25px; border-bottom: 1px solid #ddd; padding-bottom: 15px; }
+        .question-container:last-of-type { border-bottom: none; }
+
+        .question { font-size: 1.5rem; font-weight: bold; margin-bottom: 5px; color: #333; }
+        
+        /* تعديل جملة الأساس (السؤال) لتكون أكبر وأغمق */
+        .base-sentence { font-size: 1.6rem; font-weight: bold; color: #222; margin-bottom: 10px; background: #eee; padding: 5px 10px; border-radius: 5px; display: inline-block;}
+        
+        .options { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 15px; flex-direction: column; }
+        .options-inline { flex-direction: row; }
+
+        .option-label {
+            background-color: white;
+            border: 2px solid #afb42b;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.3rem;
+            font-weight: bold;
+            transition: all 0.3s;
+            text-align: right;
+        }
+
+        .options-inline .option-label { text-align: center; min-width: 80px; }
+
+        .option-label:hover { background-color: #e6ee9c; }
+        input[type="radio"] { display: none; }
+        input[type="radio"]:checked + .option-label { background-color: #afb42b; color: white; }
+
+        /* ألوان الإجابات الصحيحة والخاطئة (عند التحقق) */
+        .correct-ans { background-color: var(--correct-color) !important; color: white !important; border-color: #1b5e20 !important; }
+        .wrong-ans { background-color: var(--wrong-color) !important; color: white !important; border-color: #b71c1c !important; }
+
+        .check-btn {
+            background-color: var(--primary-color); color: white; border: none;
+            padding: 15px 30px; font-size: 1.3rem; border-radius: 8px; cursor: pointer;
+            width: 100%; font-family: inherit; transition: background 0.3s; margin-top: 20px;
+        }
+        .check-btn:hover { background-color: #083b54; }
+
+        .result-message {
+            margin-top: 20px; font-size: 1.3rem; font-weight: bold;
+            text-align: center; padding: 15px; border-radius: 8px; display: none;
+        }
+
+        .success { background-color: #c8e6c9; color: #2e7d32; }
+        .error { background-color: #ffcdd2; color: #c62828; }
+
+        @media (max-width: 600px) {
+            .main-title h1 { font-size: 2rem; }
+            .tab-btn { font-size: 1.1rem; padding: 10px 15px; min-width: auto; }
+            .grammar-table { font-size: 1.2rem; }
+            .option-label { font-size: 1.1rem; }
+            .base-sentence { font-size: 1.4rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="main-title">
+            <h1>يَكُون فِي المَاضِي</h1>
+            <div class="en-title">Verb "To Be" in the Past</div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="openTab('tab1', this)">
+                <span class="ar-tab">الشَّرْحُ وَالتَّدْرِيبُ</span>
+                <span class="en-tab">Explanation & Practice</span>
+            </button>
+            <button class="tab-btn" onclick="openTab('tab2', this)">
+                <span class="ar-tab">نَشَاطٌ تَطْبِيقِيٌّ</span>
+                <span class="en-tab">Applied Activity</span>
+            </button>
+        </div>
+
+        <div id="tab1" class="tab-content active">
+            <h2>
+                <span>أَوَّلاً: تَصْرِيفُ الفِعْلِ</span>
+                <span class="en-subtitle">First: Verb Conjugation</span>
+            </h2>
+            
+            <table class="grammar-table">
+                <tr>
+                    <td>أَنَا ☝️ <span class="en-text">I</span></td>
+                    <td>كُنْتُ</td>
+                </tr>
+                <tr>
+                    <td>هُوَ 👨 <span class="en-text">He</span></td>
+                    <td>كَانَ</td>
+                </tr>
+                <tr>
+                    <td>هِيَ 👩 <span class="en-text">She</span></td>
+                    <td>كَانَتْ</td>
+                </tr>
+                <tr>
+                    <td>نَحْنُ 👨‍👩‍👧‍👦 <span class="en-text">We</span></td>
+                    <td>كُنَّا</td>
+                </tr>
+            </table>
+
+            <div class="rule-box">
+                <div class="en-rule">If you follow these with any present form, it will refer to past progressive.</div>
+                <div>إِذَا أَضَفْنَا فِعْلاً <strong>مُضَارِعاً</strong> بَعْدَ فِعْلِ (كَانَ) فِي المَاضِي، فَإِنَّهُ يَدُلُّ عَلَى حَدَثٍ كَانَ مُسْتَمِرّاً فِي المَاضِي.</div>
+            </div>
+
+            <h2>
+                <span>ثَانِياً: لَاحِظِ الفَرْقَ</span>
+                <span class="en-subtitle">Second: Notice the difference</span>
+            </h2>
+            <div class="example-box">
+                <p>🔴 <strong>المَاضِي البَسِيط <span class="en-text" style="display:inline;">(Past Simple)</span>:</strong><br>
+                أَنَا <span class="highlight-past">تَسَوَّقْتُ</span> عَبْرَ مَوْقِعِ "شِين".<br>
+                <span class="en-text">I shopped on "Shein" website.</span></p>
+                
+                <hr style="border: 1px dashed #ccc; margin: 15px 0;">
+
+                <p>🟢 <strong>المَاضِي المُسْتَمِر <span class="en-text" style="display:inline;">(Past Progressive)</span>:</strong><br>
+                أَنَا <span class="highlight-prog">كُنْتُ أَتَسَوَّقُ</span> عَبْرَ مَوْقِعِ "شِين".<br>
+                <span class="en-text">I was shopping on "Shein" website.</span></p>
+            </div>
+
+            <h2>
+                <span>ثَالِثاً: تَدْرِيبٌ</span>
+                <span class="en-subtitle">Third: Practice</span>
+            </h2>
+            <div class="quiz-container">
+                <form id="form1">
+                    <div class="question-container">
+                        <div class="question">1. أَنَا .......... أَقْرَأُ قِصَّةً مُمْتَعَةً.</div>
+                        <div class="en-text">I .......... reading an interesting story.</div>
+                        <div class="options options-inline">
+                            <input type="radio" name="t1_q1" id="t1_q1a" value="wrong"><label class="option-label" for="t1_q1a">كَانَ</label>
+                            <input type="radio" name="t1_q1" id="t1_q1b" value="correct"><label class="option-label" for="t1_q1b">كُنْتُ</label>
+                            <input type="radio" name="t1_q1" id="t1_q1c" value="wrong"><label class="option-label" for="t1_q1c">كُنَّا</label>
+                        </div>
+                    </div>
+
+                    <div class="question-container">
+                        <div class="question">2. هُوَ .......... يَدْرُسُ مَعَ أَصْدِقَائِهِ.</div>
+                        <div class="en-text">He .......... studying with his friends.</div>
+                        <div class="options options-inline">
+                            <input type="radio" name="t1_q2" id="t1_q2a" value="correct"><label class="option-label" for="t1_q2a">كَانَ</label>
+                            <input type="radio" name="t1_q2" id="t1_q2b" value="wrong"><label class="option-label" for="t1_q2b">كَانَتْ</label>
+                            <input type="radio" name="t1_q2" id="t1_q2c" value="wrong"><label class="option-label" for="t1_q2c">كُنْتُ</label>
+                        </div>
+                    </div>
+
+                    <div class="question-container">
+                        <div class="question">3. هِيَ .......... تَلْعَبُ فِي الحَدِيقَةِ.</div>
+                        <div class="en-text">She .......... playing in the garden.</div>
+                        <div class="options options-inline">
+                            <input type="radio" name="t1_q3" id="t1_q3a" value="wrong"><label class="option-label" for="t1_q3a">كَانَ</label>
+                            <input type="radio" name="t1_q3" id="t1_q3b" value="wrong"><label class="option-label" for="t1_q3b">كُنَّا</label>
+                            <input type="radio" name="t1_q3" id="t1_q3c" value="correct"><label class="option-label" for="t1_q3c">كَانَتْ</label>
+                        </div>
+                    </div>
+
+                    <div class="question-container">
+                        <div class="question">4. نَحْنُ .......... نُشَاهِدُ التِّلْفَازَ.</div>
+                        <div class="en-text">We .......... watching TV.</div>
+                        <div class="options options-inline">
+                            <input type="radio" name="t1_q4" id="t1_q4a" value="correct"><label class="option-label" for="t1_q4a">كُنَّا</label>
+                            <input type="radio" name="t1_q4" id="t1_q4b" value="wrong"><label class="option-label" for="t1_q4b">كَانَ</label>
+                            <input type="radio" name="t1_q4" id="t1_q4c" value="wrong"><label class="option-label" for="t1_q4c">كُنْتُ</label>
+                        </div>
+                    </div>
+
+                    <div class="question-container">
+                        <div class="question">5. أَنَا .......... أَسْتَمِعُ إِلَى المُوسِيقَى.</div>
+                        <div class="en-text">I .......... listening to music.</div>
+                        <div class="options options-inline">
+                            <input type="radio" name="t1_q5" id="t1_q5a" value="wrong"><label class="option-label" for="t1_q5a">كَانَتْ</label>
+                            <input type="radio" name="t1_q5" id="t1_q5b" value="correct"><label class="option-label" for="t1_q5b">كُنْتُ</label>
+                            <input type="radio" name="t1_q5" id="t1_q5c" value="wrong"><label class="option-label" for="t1_q5c">كَانَ</label>
+                        </div>
+                    </div>
+                    
+                    <button type="button" class="check-btn" onclick="checkAnswers('form1', 'result1', 5)">
+                        تَحَقَّقْ مِنَ الإِجَابَاتِ <br> <span style="font-size: 1rem; font-family: Arial;">Check Answers</span>
+                    </button>
+                </form>
+                <div id="result1" class="result-message"></div>
+            </div>
+        </div>
+
+        <div id="tab2" class="tab-content">
+            <div class="quiz-container">
+                <div class="quiz-header">
+                    اسْتَخْدِمْ (كَانَ) فِي هَذِهِ الجُمَلِ لِتَدُلَّ عَلَى المَاضِي المُسْتَمِرِّ.
+                    <div class="quiz-header-en">Use (To be) in these sentences to indicate past progressive.</div>
+                </div>
+
+                <form id="form2">
+                    <div class="question-container">
+                        <div class="base-sentence">أَنَا سَافَرْتُ مَعَ عَائِلَتِي.</div>
+                        <div class="options">
+                            <input type="radio" name="t2_q1" id="t2_q1a" value="correct">
+                            <label class="option-label" for="t2_q1a">أَنَا كُنْتُ أُسَافِرُ مَعَ عَائِلَتِي.</label>
+                            
+                            <input type="radio" name="t2_q1" id="t2_q1b" value="wrong">
+                            <label class="option-label" for="t2_q1b">أَنَا كَانَ يُسَافِرُ مَعَ عَائِلَتِي.</label>
+                            
+                            <input type="radio" name="t2_q1" id="t2_q1c" value="wrong">
+                            <label class="option-label" for="t2_q1c">أَنَا كُنَّا نُسَافِرُ مَعَ عَائِلَتِي.</label>
+                        </div>
+                    </div>
+
+                    <div class="question-container">
+                        <div class="base-sentence">هُوَ دَرَسَ مَعَ أَصْدِقَائِهِ.</div>
+                        <div class="options">
+                            <input type="radio" name="t2_q2" id="t2_q2a" value="wrong">
+                            <label class="option-label" for="t2_q2a">هُوَ كُنْتُ أَدْرُسُ مَعَ أَصْدِقَائِهِ.</label>
+                            
+                            <input type="radio" name="t2_q2" id="t2_q2b" value="wrong">
+                            <label class="option-label" for="t2_q2b">هُوَ كَانَتْ تَدْرُسُ مَعَ أَصْدِقَائِهِ.</label>
+                            
+                            <input type="radio" name="t2_q2" id="t2_q2c" value="correct">
+                            <label class="option-label" for="t2_q2c">هُوَ كَانَ يَدْرُسُ مَعَ أَصْدِقَائِهِ.</label>
+                        </div>
+                    </div>
+
+                    <div class="question-container">
+                        <div class="base-sentence">هِيَ لَعِبَتْ كُرَةَ القَدَمِ.</div>
+                        <div class="options">
+                            <input type="radio" name="t2_q3" id="t2_q3a" value="wrong">
+                            <label class="option-label" for="t2_q3a">هِيَ كَانَ يَلْعَبُ كُرَةَ القَدَمِ.</label>
+                            
+                            <input type="radio" name="t2_q3" id="t2_q3b" value="correct">
+                            <label class="option-label" for="t2_q3b">هِيَ كَانَتْ تَلْعَبُ كُرَةَ القَدَمِ.</label>
+                            
+                            <input type="radio" name="t2_q3" id="t2_q3c" value="wrong">
+                            <label class="option-label" for="t2_q3c">هِيَ كُنْتُ أَلْعَبُ كُرَةَ القَدَمِ.</label>
+                        </div>
+                    </div>
+
+                    <div class="question-container">
+                        <div class="base-sentence">نَحْنُ شَاهَدْنَا الفِيلْمَ.</div>
+                        <div class="options">
+                            <input type="radio" name="t2_q4" id="t2_q4a" value="correct">
+                            <label class="option-label" for="t2_q4a">نَحْنُ كُنَّا نُشَاهِدُ الفِيلْمَ.</label>
+                            
+                            <input type="radio" name="t2_q4" id="t2_q4b" value="wrong">
+                            <label class="option-label" for="t2_q4b">نَحْنُ كَانَ يُشَاهِدُ الفِيلْمَ.</label>
+                            
+                            <input type="radio" name="t2_q4" id="t2_q4c" value="wrong">
+                            <label class="option-label" for="t2_q4c">نَحْنُ كَانَتْ تُشَاهِدُ الفِيلْمَ.</label>
+                        </div>
+                    </div>
+
+                    <button type="button" class="check-btn" onclick="checkAnswers('form2', 'result2', 4)">
+                        تَسْلِيمُ الإِجَابَةِ <br> <span style="font-size: 1rem; font-family: Arial;">Submit Answers</span>
+                    </button>
+                </form>
+                <div id="result2" class="result-message"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // دالة التبديل بين التبويبات
+        function openTab(tabId, btnElement) {
+            // إخفاء كل التبويبات وإزالة التفعيل من كل الأزرار
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            
+            // إظهار التبويب المطلوب وتفعيل زره
+            document.getElementById(tabId).classList.add('active');
+            btnElement.classList.add('active');
+        }
+
+        // دالة فحص الإجابات (تصلح للنموذجين)
+        function checkAnswers(formId, resultId, totalQuestions) {
+            let form = document.getElementById(formId);
+            let resultDiv = document.getElementById(resultId);
+            let score = 0;
+            let answeredQuestions = 0;
+
+            // إزالة الألوان السابقة في حال أعاد الطالب الحل
+            form.querySelectorAll('.option-label').forEach(lbl => {
+                lbl.classList.remove('correct-ans', 'wrong-ans');
+            });
+
+            // المرور على الأسئلة
+            for (let i = 1; i <= totalQuestions; i++) {
+                // اسم مجموعة الأزرار يختلف حسب النموذج (t1_q1 أو t2_q1)
+                let prefix = formId === 'form1' ? 't1_q' : 't2_q';
+                let radios = form.querySelectorAll(`input[name="${prefix}${i}"]`);
+                let isAnswered = false;
+
+                radios.forEach(radio => {
+                    if (radio.checked) {
+                        isAnswered = true;
+                        answeredQuestions++;
+                        let label = form.querySelector(`label[for="${radio.id}"]`);
+                        
+                        // تلوين الإجابات
+                        if (radio.value === "correct") {
+                            score++;
+                            label.classList.add('correct-ans'); // أخضر
+                        } else {
+                            label.classList.add('wrong-ans'); // أحمر
+                            
+                            // إظهار الإجابة الصحيحة باللون الأخضر أيضاً ليتعلم الطالب
+                            let correctRadio = form.querySelector(`input[name="${prefix}${i}"][value="correct"]`);
+                            let correctLabel = form.querySelector(`label[for="${correctRadio.id}"]`);
+                            correctLabel.classList.add('correct-ans');
+                        }
+                    }
+                });
+            }
+
+            // التحقق من أن الطالب أجاب على جميع الأسئلة
+            if (answeredQuestions < totalQuestions) {
+                resultDiv.style.display = "block";
+                resultDiv.className = "result-message error";
+                resultDiv.innerHTML = "الرَّجَاء الإِجَابَة عَلَى جَمِيعِ الأَسْئِلَةِ أَوَّلاً! <br> <span style='font-family: Arial; font-size: 1rem;'>Please answer all questions first!</span>";
+                return;
+            }
+
+            // إظهار النتيجة النهائية
+            resultDiv.style.display = "block";
+            if (score === totalQuestions) {
+                resultDiv.className = "result-message success";
+                resultDiv.innerHTML = `مُمْتَاز! حَصَلْتَ عَلَى ${score} / ${totalQuestions} 🌟 <br> <span style='font-family: Arial; font-size: 1rem;'>Excellent! You got full marks.</span>`;
+            } else {
+                resultDiv.className = "result-message error";
+                resultDiv.innerHTML = `لَقَدْ حَصَلْتَ عَلَى ${score} مِنْ ${totalQuestions}. الإِجَابَاتُ الخَاطِئَةُ بِاللَّوْنِ الأَحْمَر. <br> <span style='font-family: Arial; font-size: 1rem;'>You got ${score} out of ${totalQuestions}. Wrong answers are in red.</span>`;
+            }
+        }
+    </script>
+
+</body>
+</html>
